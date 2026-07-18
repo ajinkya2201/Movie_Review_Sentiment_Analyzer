@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <h2 class="mb-4">
+
+            Prediction Result
+
+        </h2>
+        <h4>Movie</h4>
+
+        <p>{{ movie_name }}</p>
+
+        <hr>
+
+        <h5>Your Review</h5>
+
+        <p>
+
+            {{ review }}
+
+        </p>
+
+        <hr>
+
+        <h4>
+
+            Sentiment
+
+        </h4>
+
+        <h2>
+
+            {{ sentiment }}
+
+        </h2>
+
+        <h4>Confidence</h4>
+
+        <p>{{ confidence }}%</p>
+
+        <a
+            href="/"
+            class="btn btn-secondary mt-3">
+
+            Analyze Another Review
+
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

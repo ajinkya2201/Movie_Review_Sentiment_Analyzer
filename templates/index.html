@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card shadow">
+
+    <div class="card-body">
+
+        <h2 class="text-center mb-4">
+            Analyze Movie Review
+        </h2>
+
+        <form action="/predict" method="POST">
+
+            <div class="mb-3">
+
+                <label class="form-label">
+                    Enter Review
+                </label>
+
+                <div class="mb-3">
+
+                <label class="form-label">
+
+                    Movie Name
+
+                </label>
+
+                <input
+                    type="text"
+                    class="form-control"
+                    name="movie_name"
+                    placeholder="Enter movie name"
+                    required>
+
+            </div>
+
+                <textarea
+                    class="form-control"
+                    name="review"
+                    rows="8"
+                    placeholder="Write your review..."
+                    required></textarea>
+
+            </div>
+
+            <button
+                class="btn btn-primary w-100">
+
+                Predict Sentiment
+
+
+            </button>
+
+             <a href="/history" class="btn btn-secondary mt-3">
+                    View Review History
+            </a>
+
+            
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

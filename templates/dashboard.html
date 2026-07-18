@@ -1,0 +1,159 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">
+        Movie Review Analytics Dashboard
+    </h2>
+
+    <div class="row">
+
+        <div class="col-md-3">
+            <div class="card text-center shadow">
+                <div class="card-body">
+                    <h5>Total Reviews</h5>
+                    <h2>{{ total_reviews }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center shadow">
+                <div class="card-body">
+                    <h5>Positive Reviews</h5>
+                    <h2>{{ positive_reviews }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center shadow">
+                <div class="card-body">
+                    <h5>Negative Reviews</h5>
+                    <h2>{{ negative_reviews }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="card text-center shadow">
+                <div class="card-body">
+                    <h5>Average Confidence</h5>
+                    <h2>{{ average_confidence }}%</h2>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h3 class="mt-4">Top 5 Most Reviewed Movies</h3>
+
+    <table class="table table-bordered table-hover mt-3">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Movie Name</th>
+                <th>Total Reviews</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+        {% for movie in top_movies %}
+            <tr>
+                <td>{{ movie.movie_name }}</td>
+                <td>{{ movie.count }}</td>
+            </tr>
+        {% endfor %}
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>  
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<div class="container mt-5">
+
+    <h3 class="text-center">Sentiment Distribution</h3>
+
+    <canvas id="sentimentChart"></canvas>
+
+</div>
+
+<script>
+
+const ctx = document.getElementById('sentimentChart');
+
+new Chart(ctx, {
+
+    type: 'pie',
+
+    data: {
+        labels: ['Positive', 'Negative'],
+        datasets: [{
+            data: [
+                {{ positive_reviews }},
+                {{ negative_reviews }}
+            ]
+        }]
+    }
+
+});
+
+</script>
+
+<div class="container mt-5">
+
+    <h3 class="text-center">
+        Top Reviewed Movies
+    </h3>
+
+    <canvas id="movieChart"></canvas>
+
+</div>
+
+<script>
+
+const movieCtx = document.getElementById('movieChart');
+
+new Chart(movieCtx, {
+
+    type: 'bar',
+
+    data: {
+
+        labels: [
+
+            {% for movie in top_movies %}
+                "{{ movie.movie_name }}",
+            {% endfor %}
+
+        ],
+
+        datasets: [{
+
+            label: "Reviews",
+
+            data: [
+
+                {% for movie in top_movies %}
+                    {{ movie.count }},
+                {% endfor %}
+
+            ]
+
+        }]
+
+    }
+
+});
+
+</script>
+
+{% endblock %}
